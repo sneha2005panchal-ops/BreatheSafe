@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alert_logic
 import cpcb_data
 import database
+database.init_db()
 
 app = Flask(__name__)
 
