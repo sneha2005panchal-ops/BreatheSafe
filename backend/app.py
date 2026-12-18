@@ -11,6 +11,19 @@ import database
 database.init_db()
 
 app = Flask(__name__)
+@app.route("/", methods=["GET"])
+def home():
+    return jsonify({
+        "message": "BreathSafe Backend is Running",
+        "status": "success",
+        "routes": [
+            "/sensor-data",
+            "/latest",
+            "/history",
+            "/device-status",
+            "/refresh-cpcb"
+        ]
+    })
 
 CPCB_REFRESH_SECONDS = 60 if cpcb_data.DATA_MODE == "SIMULATED" else 900
 DEFAULT_DEVICE_ID = "breathsafe-esp32-01"
